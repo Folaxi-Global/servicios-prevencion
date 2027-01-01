@@ -13,6 +13,55 @@ const DOTACION_OPTIONS = [
   'Más de 150 trabajadores',
 ] as const;
 
+// WhatsApp Business Chile (+56 9 4520 0360)
+const WHATSAPP_NUMBER = '56945200360';
+
+const EXPRESS_SERVICES = [
+  {
+    id: 'Express: Auditoría pre-fiscalización',
+    badge: 'Entrega 48–72 h',
+    titulo: 'Auditoría Pre-Fiscalización',
+    descripcion:
+      'Revisión rápida de brechas documentales y terreno antes de una inspección o citación laboral.',
+    cta: 'Cotizar auditoría',
+  },
+  {
+    id: 'Express: Pack Protocolo Ley / Psicosocial',
+    badge: 'Pago único',
+    titulo: 'Pack Protocolos Obligatorios',
+    descripcion:
+      'Implementación o actualización de protocolos de acoso, violencia laboral y riesgos psicosociales.',
+    cta: 'Cotizar pack',
+  },
+  {
+    id: 'Express: Matriz IPER + Reglamento Interno',
+    badge: 'Pago único',
+    titulo: 'Matriz IPER y Reglamento',
+    descripcion:
+      'Elaboración desde cero o actualización normativa lista para firma, difusión y respaldo digital.',
+    cta: 'Cotizar documentos',
+  },
+] as const;
+
+const FAQ_ITEMS = [
+  {
+    q: '¿Me atenderá siempre el mismo especialista?',
+    a: 'Sí. Aunque operamos con una red nacional y regional, asignamos un profesional titular fijo a tu cuenta y centralizamos toda tu carpeta en línea para asegurar continuidad.',
+  },
+  {
+    q: '¿Puedo contratar solo un documento o auditoría sin plan mensual?',
+    a: 'Por supuesto. Nuestros Servicios Express están pensados para urgencias puntuales, actualizaciones de reglamento o preparación ante fiscalizaciones sin amarrarte a una iguala.',
+  },
+  {
+    q: '¿Cómo se realiza la facturación y el respaldo legal?',
+    a: 'Emitimos facturación local con respaldo documental completo y reportes firmados por especialistas con registro vigente en la jurisdicción de tu operación.',
+  },
+  {
+    q: '¿En cuánto tiempo responden si tengo una urgencia o fiscalización?',
+    a: 'Nuestro compromiso comercial para solicitudes prioritarias es responder en menos de 2 horas hábiles vía WhatsApp o correo corporativo.',
+  },
+] as const;
+
 interface DiagnosticoPayload {
   pais: CountryCode;
   empresa: string;
@@ -106,6 +155,10 @@ export default function Home() {
   const aliadoMailtoHref =
     'mailto:contacto@vertensglobal.com?subject=Postulaci%C3%B3n%20Red%20de%20Aliados%20HSE';
 
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Hola Vertens Global, necesito asesoría HSE para mi empresa en ${active.name} (${planSeleccionado}).`
+  )}`;
+
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
       {/* Header */}
@@ -133,8 +186,14 @@ export default function Home() {
             <a href="#planes" className="transition hover:text-white">
               Planes
             </a>
+            <a href="#express" className="transition hover:text-white">
+              Express
+            </a>
             <a href="#aliados" className="transition hover:text-white">
               Red de Aliados
+            </a>
+            <a href="#faq" className="transition hover:text-white">
+              FAQ
             </a>
           </nav>
 
@@ -171,6 +230,10 @@ export default function Home() {
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 right-0 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-teal-500/5 blur-3xl"
+        />
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-300">
             <span>{active.flag}</span>
@@ -193,10 +256,18 @@ export default function Home() {
               Ver planes en {active.name}
             </a>
             <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-6 py-3.5 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+            >
+              Urgencia por WhatsApp
+            </a>
+            <a
               href="#normativa"
               className="rounded-xl border border-slate-700 bg-slate-900/50 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-900"
             >
-              Revisar normativa vigente
+              Revisar normativa
             </a>
           </div>
 
@@ -214,6 +285,45 @@ export default function Home() {
               <dd className="mt-1 leading-relaxed">{active.tributacionNota}</dd>
             </div>
           </dl>
+        </div>
+      </section>
+
+      {/* Garantías de confianza B2B */}
+      <section className="border-b border-slate-800/60 bg-slate-900/60">
+        <div className="mx-auto grid max-w-6xl gap-6 px-6 py-8 sm:grid-cols-3">
+          <div className="flex items-start gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-sm font-bold text-emerald-400">
+              ✓
+            </span>
+            <div>
+              <h2 className="text-sm font-semibold text-white">Especialista fijo asignado</h2>
+              <p className="mt-0.5 text-xs text-slate-400">
+                Continuidad técnica y carpeta digital centralizada ante cualquier fiscalización.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-sm font-bold text-emerald-400">
+              ⚡
+            </span>
+            <div>
+              <h2 className="text-sm font-semibold text-white">Respuesta &lt; 2 h hábiles</h2>
+              <p className="mt-0.5 text-xs text-slate-400">
+                Canal directo para citaciones, incidentes o auditorías con plazo encima.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-sm font-bold text-emerald-400">
+              ★
+            </span>
+            <div>
+              <h2 className="text-sm font-semibold text-white">Facturación local respaldada</h2>
+              <p className="mt-0.5 text-xs text-slate-400">
+                Contratos claros, alcances por escrito y profesionales con registro vigente.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -250,7 +360,7 @@ export default function Home() {
       </section>
 
       {/* Normativa */}
-      <section id="normativa" className="mx-auto max-w-6xl px-6 py-16">
+      <section id="normativa" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
         <div className="max-w-2xl">
           <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
             Marco Legal Vigente · {active.name}
@@ -281,7 +391,10 @@ export default function Home() {
       </section>
 
       {/* Planes */}
-      <section id="planes" className="border-y border-slate-800/60 bg-slate-900/30 py-16">
+      <section
+        id="planes"
+        className="scroll-mt-20 border-y border-slate-800/60 bg-slate-900/30 py-16"
+      >
         <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
@@ -344,8 +457,48 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Servicios Express de pago único */}
+      <section id="express" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-16">
+        <div className="max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
+            Soluciones Puntuales · Sin suscripción
+          </span>
+          <h2 className="mt-2 text-3xl font-bold text-white">
+            Servicios Express para urgencias y fiscalizaciones
+          </h2>
+          <p className="mt-3 text-sm text-slate-400">
+            Si no necesitas un plan mensual todavía, resuelve tu requerimiento puntual con entrega
+            documentada y respaldo local en {active.name}.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {EXPRESS_SERVICES.map((srv) => (
+            <article
+              key={srv.id}
+              className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-emerald-500/40"
+            >
+              <div>
+                <span className="inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-0.5 text-[11px] font-semibold text-emerald-300">
+                  {srv.badge}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold text-white">{srv.titulo}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">{srv.descripcion}</p>
+              </div>
+              <a
+                href="#contacto"
+                onClick={() => handleSelectPlan(srv.id)}
+                className="mt-6 inline-flex items-center justify-center rounded-xl border border-slate-700 py-2.5 text-xs font-bold text-white transition hover:border-emerald-400 hover:text-emerald-300"
+              >
+                {srv.cta} →
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Red de Aliados */}
-      <section id="aliados" className="mx-auto max-w-6xl px-6 py-16">
+      <section id="aliados" className="mx-auto max-w-6xl scroll-mt-20 px-6 pb-16">
         <div className="grid gap-8 rounded-3xl border border-slate-800 bg-slate-900 p-8 md:grid-cols-2 md:items-center md:p-12">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
@@ -386,8 +539,32 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section id="faq" className="mx-auto max-w-4xl scroll-mt-20 px-6 pb-16">
+        <div className="text-center">
+          <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
+            Preguntas Frecuentes
+          </span>
+          <h2 className="mt-2 text-2xl font-bold text-white md:text-3xl">
+            Claridad antes de contratar
+          </h2>
+        </div>
+
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {FAQ_ITEMS.map((item) => (
+            <article
+              key={item.q}
+              className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6"
+            >
+              <h3 className="text-sm font-bold text-white">{item.q}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.a}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Contacto conectado a Supabase */}
-      <section id="contacto" className="mx-auto max-w-4xl px-6 pb-20">
+      <section id="contacto" className="mx-auto max-w-4xl scroll-mt-20 px-6 pb-20">
         <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8 md:p-10">
           <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -405,6 +582,14 @@ export default function Home() {
                 </a>
               </p>
             </div>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-bold text-emerald-300 transition hover:bg-emerald-500/20"
+            >
+              Hablar por WhatsApp
+            </a>
           </div>
 
           {errorMsg && (
@@ -527,6 +712,17 @@ export default function Home() {
       <footer className="border-t border-slate-800/80 py-8 text-center text-xs text-slate-400">
         <p>Vertens Global · vertensglobal.com · Consultoría HSE para Latinoamérica</p>
       </footer>
+
+      {/* Botón flotante de WhatsApp */}
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar por WhatsApp"
+        className="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-3 text-xs font-bold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:scale-105 hover:bg-emerald-400"
+      >
+        <span>WhatsApp</span>
+      </a>
     </main>
   );
 }
