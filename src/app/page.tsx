@@ -6,12 +6,28 @@ import { supabase } from '@/lib/supabaseClient';
 
 const COUNTRY_LIST = Object.values(COUNTRIES);
 
+const DOTACION_OPTIONS = [
+  '1 a 15 trabajadores',
+  '16 a 49 trabajadores',
+  '50 a 150 trabajadores',
+  'Más de 150 trabajadores',
+] as const;
+
+interface DiagnosticoPayload {
+  pais: CountryCode;
+  empresa: string;
+  correo: string;
+  ciudad: string | null;
+  dotacion: string;
+  plan_interes: string;
+}
+
 export default function Home() {
   const [countryCode, setCountryCode] = useState<CountryCode>('CL');
   const [empresa, setEmpresa] = useState('');
   const [correo, setCorreo] = useState('');
   const [ciudad, setCiudad] = useState('');
-  const [dotacion, setDotacion] = useState('1 a 15 trabajadores');
+  const [dotacion, setDotacion] = useState<string>(DOTACION_OPTIONS[0]);
   const [planSeleccionado, setPlanSeleccionado] = useState('Evaluación general');
   const [enviando, setEnviando] = useState(false);
   const [enviado, setEnviado] = useState(false);
@@ -34,20 +50,32 @@ export default function Home() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!empresa.trim() || !correo.trim() || enviando) return;
+
+    const empresaClean = empresa.trim();
+    const correoClean = correo.trim();
+    if (!empresaClean || !correoClean || enviando) return;
+
+    if (!supabase) {
+      setErrorMsg(
+        'Configuración de Supabase pendiente en el entorno. Escribe a contacto@vertensglobal.com.'
+      );
+      return;
+    }
 
     setEnviando(true);
     setErrorMsg(null);
 
+    const payload: DiagnosticoPayload = {
+      pais: active.code,
+      empresa: empresaClean,
+      correo: correoClean,
+      ciudad: ciudad.trim() || null,
+      dotacion,
+      plan_interes: planSeleccionado,
+    };
+
     try {
-      const { error } = await supabase.from('diagnosticos_hse').insert({
-        pais: active.code,
-        empresa: empresa.trim(),
-        correo: correo.trim(),
-        ciudad: ciudad.trim() || null,
-        dotacion,
-        plan_interes: planSeleccionado,
-      });
+      const { error } = await supabase.from('diagnosticos_hse').insert(payload);
 
       if (error) {
         console.error('Error guardando diagnóstico en Supabase:', error);
@@ -75,22 +103,30 @@ export default function Home() {
     `Diagnóstico HSE (${active.name}) - ${planSeleccionado}`
   )}`;
 
+  const aliadoMailtoHref =
+    'mailto:contacto@vertensglobal.com?subject=Postulaci%C3%B3n%20Red%20de%20Aliados%20HSE';
+
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-500 selection:text-slate-950">
+    <main className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
-          <a href="#" className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-sm font-black text-slate-950">
+          <a href="#" className="group flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-sm font-black text-slate-950 shadow-sm shadow-emerald-500/30 transition group-hover:bg-emerald-400">
               VG
             </div>
             <div>
               <span className="text-lg font-bold tracking-tight text-white">Vertens Global</span>
-              <p className="text-[11px] text-emerald-400">Consultoría HSE · Red Latinoamericana</p>
+              <p className="text-[11px] font-medium text-emerald-400">
+                Consultoría HSE · Red Latinoamericana
+              </p>
             </div>
           </a>
 
-          <nav aria-label="Navegación principal" className="hidden items-center gap-6 text-sm text-slate-300 lg:flex">
+          <nav
+            aria-label="Navegación principal"
+            className="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex"
+          >
             <a href="#normativa" className="transition hover:text-white">
               Normativa {active.code}
             </a>
@@ -110,7 +146,7 @@ export default function Home() {
               id="country-select"
               value={countryCode}
               onChange={(e) => handleCountryChange(e.target.value as CountryCode)}
-              className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-white outline-none transition focus:border-emerald-400"
+              className="rounded-lg border border-slate-700/90 bg-slate-900 px-3 py-2 text-xs font-semibold text-white outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20"
             >
               {COUNTRY_LIST.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -131,7 +167,10 @@ export default function Home() {
 
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-slate-800/60">
-        <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 right-0 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl"
+        />
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-300">
             <span>{active.flag}</span>
@@ -149,56 +188,63 @@ export default function Home() {
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#planes"
-              className="rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+              className="rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-sm shadow-emerald-500/20 transition hover:bg-emerald-400"
             >
               Ver planes en {active.name}
             </a>
             <a
               href="#normativa"
-              className="rounded-xl border border-slate-700 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-slate-500"
+              className="rounded-xl border border-slate-700 bg-slate-900/50 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-900"
             >
               Revisar normativa vigente
             </a>
           </div>
 
-          <div className="mt-12 grid gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-400 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-800/70 bg-slate-900/40 p-4">
-              <span className="block font-semibold text-slate-200">Fiscalizadores clave</span>
-              <span className="mt-1 block leading-relaxed">{active.regulador}</span>
+          <dl className="mt-12 grid gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-400 sm:grid-cols-3">
+            <div className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-4">
+              <dt className="font-semibold text-slate-200">Fiscalizadores clave</dt>
+              <dd className="mt-1 leading-relaxed">{active.regulador}</dd>
             </div>
-            <div className="rounded-xl border border-slate-800/70 bg-slate-900/40 p-4">
-              <span className="block font-semibold text-slate-200">Red técnica local</span>
-              <span className="mt-1 block leading-relaxed">{active.registroProfesional}</span>
+            <div className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-4">
+              <dt className="font-semibold text-slate-200">Red técnica local</dt>
+              <dd className="mt-1 leading-relaxed">{active.registroProfesional}</dd>
             </div>
-            <div className="rounded-xl border border-slate-800/70 bg-slate-900/40 p-4">
-              <span className="block font-semibold text-slate-200">Esquema de facturación</span>
-              <span className="mt-1 block leading-relaxed">{active.tributacionNota}</span>
+            <div className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-4">
+              <dt className="font-semibold text-slate-200">Esquema de facturación</dt>
+              <dd className="mt-1 leading-relaxed">{active.tributacionNota}</dd>
             </div>
-          </div>
+          </dl>
         </div>
       </section>
 
-      {/* Selector rápido visual */}
-      <section className="border-b border-slate-800/60 bg-slate-900/40">
+      {/* Selector rápido */}
+      <section
+        aria-label="Selector rápido de país"
+        className="border-b border-slate-800/60 bg-slate-900/40"
+      >
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-4">
           <span className="text-xs font-medium text-slate-400">
             Adaptar normativa y tarifas a tu país:
           </span>
           <div className="flex flex-wrap gap-2">
-            {COUNTRY_LIST.map((c) => (
-              <button
-                key={c.code}
-                type="button"
-                onClick={() => handleCountryChange(c.code)}
-                className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                  c.code === countryCode
-                    ? 'bg-emerald-500 text-slate-950'
-                    : 'border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-white'
-                }`}
-              >
-                {c.flag} {c.name}
-              </button>
-            ))}
+            {COUNTRY_LIST.map((c) => {
+              const isSelected = c.code === countryCode;
+              return (
+                <button
+                  key={c.code}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleCountryChange(c.code)}
+                  className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    isSelected
+                      ? 'bg-emerald-500 text-slate-950'
+                      : 'border border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-500 hover:text-white'
+                  }`}
+                >
+                  {c.flag} {c.name}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -220,7 +266,7 @@ export default function Home() {
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {active.normasClave.map((norma) => (
-            <div
+            <article
               key={norma.codigo}
               className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition hover:border-emerald-500/40"
             >
@@ -229,7 +275,7 @@ export default function Home() {
               </span>
               <h3 className="mt-4 text-lg font-semibold text-white">{norma.titulo}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{norma.descripcion}</p>
-            </div>
+            </article>
           ))}
         </div>
       </section>
@@ -251,7 +297,7 @@ export default function Home() {
 
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {active.planes.map((plan) => (
-              <div
+              <article
                 key={plan.nombre}
                 className={`flex flex-col justify-between rounded-2xl border p-6 transition ${
                   plan.destacado
@@ -272,7 +318,9 @@ export default function Home() {
                   <ul className="mt-6 space-y-2.5 text-sm text-slate-300">
                     {plan.incluye.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <span className="mt-0.5 text-emerald-400">✓</span>
+                        <span aria-hidden="true" className="mt-0.5 text-emerald-400">
+                          ✓
+                        </span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -290,7 +338,7 @@ export default function Home() {
                 >
                   Cotizar {plan.nombre}
                 </a>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -312,25 +360,29 @@ export default function Home() {
               terreno.
             </p>
           </div>
-          <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-950 p-6 text-sm text-slate-300">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span>Modalidad de pago</span>
-              <span className="font-semibold text-white">Por visita / proyecto / iguala</span>
+          <dl className="space-y-4 rounded-2xl border border-slate-800 bg-slate-950 p-6 text-sm text-slate-300">
+            <div className="flex items-center justify-between gap-4 border-b border-slate-800 pb-3">
+              <dt>Modalidad de pago</dt>
+              <dd className="text-right font-semibold text-white">
+                Por visita / proyecto / iguala
+              </dd>
             </div>
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <span>Autonomía técnica</span>
-              <span className="font-semibold text-emerald-400">Agenda flexible</span>
+            <div className="flex items-center justify-between gap-4 border-b border-slate-800 pb-3">
+              <dt>Autonomía técnica</dt>
+              <dd className="font-semibold text-emerald-400">Agenda flexible</dd>
             </div>
-            <div className="flex items-center justify-between">
-              <span>Postulación directa</span>
-              <a
-                href="mailto:contacto@vertensglobal.com?subject=Postulaci%C3%B3n%20Red%20de%20Aliados%20HSE"
-                className="font-semibold text-emerald-400 underline hover:text-emerald-300"
-              >
-                contacto@vertensglobal.com
-              </a>
+            <div className="flex items-center justify-between gap-4">
+              <dt>Postulación directa</dt>
+              <dd>
+                <a
+                  href={aliadoMailtoHref}
+                  className="font-semibold text-emerald-400 underline hover:text-emerald-300"
+                >
+                  contacto@vertensglobal.com
+                </a>
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
       </section>
 
@@ -365,10 +417,11 @@ export default function Home() {
           )}
 
           {enviado ? (
-            <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/15 p-6 text-sm text-emerald-200">
-              <p className="font-semibold text-white">
-                ¡Solicitud guardada en nuestro sistema!
-              </p>
+            <div
+              role="status"
+              className="rounded-2xl border border-emerald-500/40 bg-emerald-500/15 p-6 text-sm text-emerald-200"
+            >
+              <p className="font-semibold text-white">¡Solicitud guardada en nuestro sistema!</p>
               <p className="mt-1">
                 Registramos tu interés en <strong>{planSeleccionado}</strong> para{' '}
                 <strong>{active.name}</strong> ({dotacion}). Si necesitas adjuntar antecedentes,
@@ -388,43 +441,79 @@ export default function Home() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
-              <input
-                type="text"
-                required
-                placeholder="Nombre de la empresa"
-                value={empresa}
-                onChange={(e) => setEmpresa(e.target.value)}
-                className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none focus:border-emerald-400"
-              />
-              <input
-                type="email"
-                required
-                placeholder="Correo corporativo"
-                value={correo}
-                onChange={(e) => setCorreo(e.target.value)}
-                className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none focus:border-emerald-400"
-              />
-              <input
-                type="text"
-                placeholder={active.ciudadPlaceholder}
-                value={ciudad}
-                onChange={(e) => setCiudad(e.target.value)}
-                className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none focus:border-emerald-400"
-              />
-              <select
-                value={dotacion}
-                onChange={(e) => setDotacion(e.target.value)}
-                className="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none focus:border-emerald-400"
-              >
-                <option value="1 a 15 trabajadores">1 a 15 trabajadores</option>
-                <option value="16 a 49 trabajadores">16 a 49 trabajadores</option>
-                <option value="50 a 150 trabajadores">50 a 150 trabajadores</option>
-                <option value="Más de 150 trabajadores">Más de 150 trabajadores</option>
-              </select>
+              <div className="sm:col-span-1">
+                <label htmlFor="empresa-input" className="sr-only">
+                  Nombre de la empresa
+                </label>
+                <input
+                  id="empresa-input"
+                  name="empresa"
+                  type="text"
+                  required
+                  autoComplete="organization"
+                  placeholder="Nombre de la empresa"
+                  value={empresa}
+                  onChange={(e) => setEmpresa(e.target.value)}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20"
+                />
+              </div>
+
+              <div className="sm:col-span-1">
+                <label htmlFor="correo-input" className="sr-only">
+                  Correo corporativo
+                </label>
+                <input
+                  id="correo-input"
+                  name="correo"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  placeholder="Correo corporativo"
+                  value={correo}
+                  onChange={(e) => setCorreo(e.target.value)}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20"
+                />
+              </div>
+
+              <div className="sm:col-span-1">
+                <label htmlFor="ciudad-input" className="sr-only">
+                  Ciudad o región
+                </label>
+                <input
+                  id="ciudad-input"
+                  name="ciudad"
+                  type="text"
+                  autoComplete="address-level2"
+                  placeholder={active.ciudadPlaceholder}
+                  value={ciudad}
+                  onChange={(e) => setCiudad(e.target.value)}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20"
+                />
+              </div>
+
+              <div className="sm:col-span-1">
+                <label htmlFor="dotacion-select" className="sr-only">
+                  Dotación de trabajadores
+                </label>
+                <select
+                  id="dotacion-select"
+                  name="dotacion"
+                  value={dotacion}
+                  onChange={(e) => setDotacion(e.target.value)}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20"
+                >
+                  {DOTACION_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <button
                 type="submit"
                 disabled={enviando}
-                className="mt-2 cursor-pointer rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
+                className="mt-2 cursor-pointer rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-sm shadow-emerald-500/20 transition hover:bg-emerald-400 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
               >
                 {enviando
                   ? 'Guardando diagnóstico...'
@@ -441,3 +530,4 @@ export default function Home() {
     </main>
   );
 }
+
