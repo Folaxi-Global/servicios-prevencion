@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+@theme inline {
+  --color-brand: #10b981;
+  --color-brand-hover: #34d399;
+  --color-surface: #020617;
+  --color-surface-elevated: #0f172a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: #f1f5f9;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-surface);
+  }
+}
+
+@layer utilities {
+  .scroll-mt-header {
+    scroll-margin-top: 5.5rem;
+  }
 }
