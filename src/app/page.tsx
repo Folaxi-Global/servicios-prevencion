@@ -16,10 +16,30 @@ const DOTACION_OPTIONS = [
 // WhatsApp Business Chile (+56 9 4520 0360)
 const WHATSAPP_NUMBER = '56945200360';
 
+const PAIN_POINTS = [
+  {
+    titulo: 'Citaciones o fiscalizaciones sin aviso',
+    solucion:
+      'Revisamos tus brechas críticas y preparamos el respaldo documental antes de que llegue el fiscalizador.',
+  },
+  {
+    titulo: 'Rotación de asesores y carpetas perdidas',
+    solucion:
+      'Asignamos un especialista titular fijo a tu empresa y mantenemos toda la evidencia en una carpeta digital ordenada.',
+  },
+  {
+    titulo: 'Pagar un sueldo fijo sin necesitarlo',
+    solucion:
+      'Accede a gestión normativa, visitas en terreno y protocolos vigentes por una fracción del costo de contratación interna.',
+  },
+] as const;
+
 const EXPRESS_SERVICES = [
   {
     id: 'Express: Auditoría pre-fiscalización',
     badge: 'Entrega 48–72 h',
+    precio: 'Desde 6,5 UF + IVA',
+    precioNota: 'Pago único · Referencial Chile',
     titulo: 'Auditoría Pre-Fiscalización',
     descripcion:
       'Revisión rápida de brechas documentales y terreno antes de una inspección o citación laboral.',
@@ -28,6 +48,8 @@ const EXPRESS_SERVICES = [
   {
     id: 'Express: Pack Protocolo Ley / Psicosocial',
     badge: 'Pago único',
+    precio: 'Desde 7,5 UF + IVA',
+    precioNota: 'Pago único · Referencial Chile',
     titulo: 'Pack Protocolos Obligatorios',
     descripcion:
       'Implementación o actualización de protocolos de acoso, violencia laboral y riesgos psicosociales.',
@@ -35,7 +57,9 @@ const EXPRESS_SERVICES = [
   },
   {
     id: 'Express: Matriz IPER + Reglamento Interno',
-    badge: 'Pago único',
+    badge: 'Ahorro en pack',
+    precio: 'Desde 12,5 UF + IVA',
+    precioNota: 'Pago único · Referencial Chile',
     titulo: 'Matriz IPER y Reglamento',
     descripcion:
       'Elaboración desde cero o actualización normativa lista para firma, difusión y respaldo digital.',
@@ -53,8 +77,8 @@ const FAQ_ITEMS = [
     a: 'Por supuesto. Nuestros Servicios Express están pensados para urgencias puntuales, actualizaciones de reglamento o preparación ante fiscalizaciones sin amarrarte a una iguala.',
   },
   {
-    q: '¿Cómo se realiza la facturación y el respaldo legal?',
-    a: 'Emitimos facturación local con respaldo documental completo y reportes firmados por especialistas con registro vigente en la jurisdicción de tu operación.',
+    q: '¿Cómo se calculan los recargos por riesgo, urgencia o visitas extra?',
+    a: 'Los valores mostrados son referenciales para riesgo bajo/medio en un centro de trabajo. Visitas adicionales en terreno (ref. 2,5 UF), urgencias con plazo encima o faenas de alto riesgo se cotizan de forma transparente antes de iniciar.',
   },
   {
     q: '¿En cuánto tiempo responden si tengo una urgencia o fiscalización?',
@@ -69,6 +93,33 @@ interface DiagnosticoPayload {
   ciudad: string | null;
   dotacion: string;
   plan_interes: string;
+}
+
+function VertensLogoMark({ className = 'h-9 w-9' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="vg-grad" x1="4" y1="8" x2="44" y2="40" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#34D399" />
+          <stop offset="1" stopColor="#059669" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M5 13H11.5L18.5 29.5L25.5 13H43L40.5 18.5H29L21.5 36H15.5L5 13Z"
+        fill="url(#vg-grad)"
+      />
+      <path
+        d="M28.5 24H39.5L36.5 30.5C34.2 34.8 30.2 36.5 25 36.5C21.8 36.5 19.2 35.4 17.5 33.4L21.8 29C22.8 30.1 24.1 30.6 25.8 30.6C28.1 30.6 29.8 29.7 30.8 27.9H26.7L28.5 24Z"
+        fill="#10B981"
+      />
+    </svg>
+  );
 }
 
 export default function Home() {
@@ -165,11 +216,13 @@ export default function Home() {
       <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4">
           <a href="#" className="group flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500 text-sm font-black text-slate-950 shadow-sm shadow-emerald-500/30 transition group-hover:bg-emerald-400">
-              VG
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/25 bg-slate-900/90 p-1 shadow-sm shadow-emerald-500/15 transition group-hover:border-emerald-400/50">
+              <VertensLogoMark className="h-8 w-8" />
             </div>
             <div>
-              <span className="text-lg font-bold tracking-tight text-white">Vertens Global</span>
+              <span className="text-lg font-bold tracking-tight text-white">
+                VERTENS <span className="font-light tracking-widest text-slate-300">GLOBAL</span>
+              </span>
               <p className="text-[11px] font-medium text-emerald-400">
                 Consultoría HSE · Red Latinoamericana
               </p>
@@ -264,10 +317,10 @@ export default function Home() {
               Urgencia por WhatsApp
             </a>
             <a
-              href="#normativa"
+              href="#express"
               className="rounded-xl border border-slate-700 bg-slate-900/50 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-900"
             >
-              Revisar normativa
+              Ver Servicios Express
             </a>
           </div>
 
@@ -298,7 +351,7 @@ export default function Home() {
             <div>
               <h2 className="text-sm font-semibold text-white">Especialista fijo asignado</h2>
               <p className="mt-0.5 text-xs text-slate-400">
-                Continuidad técnica y carpeta digital centralizada ante cualquier fiscalización.
+                Continuidad técnica en terreno y carpeta digital centralizada ante fiscalizaciones.
               </p>
             </div>
           </div>
@@ -356,6 +409,30 @@ export default function Home() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Problemas que resolvemos */}
+      <section className="mx-auto max-w-6xl px-6 pt-16">
+        <div className="max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
+            Enfoque en tu operación
+          </span>
+          <h2 className="mt-2 text-2xl font-bold text-white md:text-3xl">
+            Eliminamos los dolores más frecuentes en prevención de riesgos
+          </h2>
+        </div>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {PAIN_POINTS.map((item) => (
+            <article
+              key={item.titulo}
+              className="rounded-2xl border border-slate-800/90 bg-slate-900/50 p-6"
+            >
+              <h3 className="text-base font-bold text-white">{item.titulo}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.solucion}</p>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -454,6 +531,37 @@ export default function Home() {
               </article>
             ))}
           </div>
+
+          <p className="mt-5 text-xs text-slate-400">
+            Valores referenciales para operaciones de riesgo bajo/medio en un centro de trabajo.
+            Visitas adicionales en terreno (ref. 2,5 UF en Chile) y faenas de alto riesgo se
+            cotizan según dotación y ubicación.
+          </p>
+
+          {/* Diagnóstico Express - Llave de entrada */}
+          <div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-6 md:flex-row md:items-center">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-300">
+                Llave de entrada · Sin amarras
+              </span>
+              <h3 className="mt-1 text-lg font-bold text-white">
+                Diagnóstico Inicial de Brechas HSE — 3,5 UF + IVA
+              </h3>
+              <p className="mt-1 text-sm text-slate-200">
+                Revisión ejecutiva de cumplimiento legal con plan de acción priorizado.{' '}
+                <strong className="text-emerald-300">
+                  100% abonable al primer mes si contratas un plan dentro de 15 días.
+                </strong>
+              </p>
+            </div>
+            <a
+              href="#contacto"
+              onClick={() => handleSelectPlan('Diagnóstico Inicial de Brechas (3,5 UF abonable)')}
+              className="shrink-0 rounded-xl bg-emerald-500 px-5 py-3 text-center text-xs font-bold text-slate-950 transition hover:bg-emerald-400"
+            >
+              Agendar Diagnóstico
+            </a>
+          </div>
         </div>
       </section>
 
@@ -483,11 +591,13 @@ export default function Home() {
                   {srv.badge}
                 </span>
                 <h3 className="mt-4 text-lg font-semibold text-white">{srv.titulo}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">{srv.descripcion}</p>
+                <p className="mt-2 text-2xl font-extrabold text-emerald-400">{srv.precio}</p>
+                <p className="text-[11px] text-slate-400">{srv.precioNota}</p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">{srv.descripcion}</p>
               </div>
               <a
                 href="#contacto"
-                onClick={() => handleSelectPlan(srv.id)}
+                onClick={() => handleSelectPlan(`${srv.id} (${srv.precio})`)}
                 className="mt-6 inline-flex items-center justify-center rounded-xl border border-slate-700 py-2.5 text-xs font-bold text-white transition hover:border-emerald-400 hover:text-emerald-300"
               >
                 {srv.cta} →
@@ -609,8 +719,8 @@ export default function Home() {
               <p className="font-semibold text-white">¡Solicitud guardada en nuestro sistema!</p>
               <p className="mt-1">
                 Registramos tu interés en <strong>{planSeleccionado}</strong> para{' '}
-                <strong>{active.name}</strong> ({dotacion}). Si necesitas adjuntar antecedentes,
-                escribe a{' '}
+                <strong>{active.name}</strong> ({dotacion}). Te contactaremos en menos de 2 horas
+                hábiles. Si necesitas adjuntar antecedentes, escribe a{' '}
                 <a href={mailtoHref} className="font-semibold underline">
                   contacto@vertensglobal.com
                 </a>
@@ -726,4 +836,3 @@ export default function Home() {
     </main>
   );
 }
-
