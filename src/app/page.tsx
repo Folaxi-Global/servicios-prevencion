@@ -16,76 +16,6 @@ const DOTACION_OPTIONS = [
 // WhatsApp Business Chile (+56 9 4520 0360)
 const WHATSAPP_NUMBER = '56945200360';
 
-const PAIN_POINTS = [
-  {
-    titulo: 'Citaciones o fiscalizaciones sin aviso',
-    solucion:
-      'Revisamos tus brechas críticas y preparamos el respaldo documental antes de que llegue el fiscalizador.',
-  },
-  {
-    titulo: 'Rotación de asesores y carpetas perdidas',
-    solucion:
-      'Asignamos un especialista titular fijo a tu empresa y mantenemos toda la evidencia en una carpeta digital ordenada.',
-  },
-  {
-    titulo: 'Pagar un sueldo fijo sin necesitarlo',
-    solucion:
-      'Accede a gestión normativa, visitas en terreno y protocolos vigentes por una fracción del costo de contratación interna.',
-  },
-] as const;
-
-const EXPRESS_SERVICES = [
-  {
-    id: 'Express: Auditoría pre-fiscalización',
-    badge: 'Entrega 48–72 h',
-    precio: 'Desde 6,5 UF + IVA',
-    precioNota: 'Pago único · Referencial Chile',
-    titulo: 'Auditoría Pre-Fiscalización',
-    descripcion:
-      'Revisión rápida de brechas documentales y terreno antes de una inspección o citación laboral.',
-    cta: 'Cotizar auditoría',
-  },
-  {
-    id: 'Express: Pack Protocolo Ley / Psicosocial',
-    badge: 'Pago único',
-    precio: 'Desde 7,5 UF + IVA',
-    precioNota: 'Pago único · Referencial Chile',
-    titulo: 'Pack Protocolos Obligatorios',
-    descripcion:
-      'Implementación o actualización de protocolos de acoso, violencia laboral y riesgos psicosociales.',
-    cta: 'Cotizar pack',
-  },
-  {
-    id: 'Express: Matriz IPER + Reglamento Interno',
-    badge: 'Ahorro en pack',
-    precio: 'Desde 12,5 UF + IVA',
-    precioNota: 'Pago único · Referencial Chile',
-    titulo: 'Matriz IPER y Reglamento',
-    descripcion:
-      'Elaboración desde cero o actualización normativa lista para firma, difusión y respaldo digital.',
-    cta: 'Cotizar documentos',
-  },
-] as const;
-
-const FAQ_ITEMS = [
-  {
-    q: '¿Me atenderá siempre el mismo especialista?',
-    a: 'Sí. Aunque operamos con una red nacional y regional, asignamos un profesional titular fijo a tu cuenta y centralizamos toda tu carpeta en línea para asegurar continuidad.',
-  },
-  {
-    q: '¿Puedo contratar solo un documento o auditoría sin plan mensual?',
-    a: 'Por supuesto. Nuestros Servicios Express están pensados para urgencias puntuales, actualizaciones de reglamento o preparación ante fiscalizaciones sin amarrarte a una iguala.',
-  },
-  {
-    q: '¿Cómo se calculan los recargos por riesgo, urgencia o visitas extra?',
-    a: 'Los valores mostrados son referenciales para riesgo bajo/medio en un centro de trabajo. Visitas adicionales en terreno (ref. 2,5 UF), urgencias con plazo encima o faenas de alto riesgo se cotizan de forma transparente antes de iniciar.',
-  },
-  {
-    q: '¿En cuánto tiempo responden si tengo una urgencia o fiscalización?',
-    a: 'Nuestro compromiso comercial para solicitudes prioritarias es responder en menos de 2 horas hábiles vía WhatsApp o correo corporativo.',
-  },
-] as const;
-
 interface DiagnosticoPayload {
   pais: CountryCode;
   empresa: string;
@@ -134,6 +64,49 @@ export default function Home() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const active = COUNTRIES[countryCode];
+  const isPresencial = active.modalidad === 'presencial_y_remoto';
+
+  const painPoints = [
+    {
+      titulo: 'Citaciones o fiscalizaciones sin aviso',
+      solucion:
+        'Revisamos tus brechas críticas y preparamos el respaldo documental antes de que llegue el fiscalizador.',
+    },
+    {
+      titulo: 'Rotación de asesores y carpetas perdidas',
+      solucion:
+        'Asignamos un especialista titular fijo a tu empresa y mantenemos toda la evidencia en una carpeta digital ordenada.',
+    },
+    {
+      titulo: 'Pagar un sueldo fijo sin necesitarlo',
+      solucion: isPresencial
+        ? 'Accede a gestión normativa, visitas en terreno y protocolos vigentes por una fracción del costo de contratación interna.'
+        : 'Accede a gestión documental, auditorías remotas y protocolos vigentes 100% online por una fracción del costo interno.',
+    },
+  ];
+
+  const faqItems = [
+    {
+      q: '¿Me atenderá siempre el mismo especialista?',
+      a: 'Sí. Asignamos un profesional titular fijo a tu cuenta y centralizamos toda tu carpeta en línea para asegurar continuidad.',
+    },
+    {
+      q: '¿Puedo contratar solo un documento o auditoría sin plan mensual?',
+      a: 'Por supuesto. Nuestros Servicios Express están pensados para urgencias puntuales, actualizaciones o preparación ante fiscalizaciones sin amarrarte a una iguala.',
+    },
+    {
+      q: isPresencial
+        ? '¿Cómo se calculan los recargos por riesgo, urgencia o visitas extra?'
+        : '¿El servicio incluye visitas presenciales o firma local?',
+      a: isPresencial
+        ? `Los valores mostrados son referenciales para riesgo bajo/medio en un centro de trabajo. ${active.visitaExtraNota}, urgencias o faenas de alto riesgo se cotizan antes de iniciar.`
+        : `En ${active.name} operamos en modalidad 100% online: asesoría, matrices, protocolos y sesiones por videollamada. No incluye visitas presenciales ni firma colegiada/matriculada local.`,
+    },
+    {
+      q: '¿En cuánto tiempo responden si tengo una urgencia o fiscalización?',
+      a: 'Nuestro compromiso comercial para solicitudes prioritarias es responder en menos de 2 horas hábiles vía WhatsApp o correo corporativo.',
+    },
+  ];
 
   const handleCountryChange = (code: CountryCode) => {
     setCountryCode(code);
@@ -330,7 +303,9 @@ export default function Home() {
               <dd className="mt-1 leading-relaxed">{active.regulador}</dd>
             </div>
             <div className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-4">
-              <dt className="font-semibold text-slate-200">Red técnica local</dt>
+              <dt className="font-semibold text-slate-200">
+                {isPresencial ? 'Red técnica local' : 'Modalidad de atención'}
+              </dt>
               <dd className="mt-1 leading-relaxed">{active.registroProfesional}</dd>
             </div>
             <div className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-4">
@@ -351,7 +326,9 @@ export default function Home() {
             <div>
               <h2 className="text-sm font-semibold text-white">Especialista fijo asignado</h2>
               <p className="mt-0.5 text-xs text-slate-400">
-                Continuidad técnica en terreno y carpeta digital centralizada ante fiscalizaciones.
+                {isPresencial
+                  ? 'Continuidad técnica en terreno y carpeta digital centralizada ante fiscalizaciones.'
+                  : 'Seguimiento remoto continuo y carpeta digital ordenada para tu operación.'}
               </p>
             </div>
           </div>
@@ -371,9 +348,13 @@ export default function Home() {
               ★
             </span>
             <div>
-              <h2 className="text-sm font-semibold text-white">Facturación local respaldada</h2>
+              <h2 className="text-sm font-semibold text-white">
+                {isPresencial ? 'Facturación local respaldada' : 'Alcance claro y 100% digital'}
+              </h2>
               <p className="mt-0.5 text-xs text-slate-400">
-                Contratos claros, alcances por escrito y profesionales con registro vigente.
+                {isPresencial
+                  ? 'Contratos claros, alcances por escrito y profesionales con registro vigente.'
+                  : 'Entregables editables, reuniones online y tarifas transparentes en USD.'}
               </p>
             </div>
           </div>
@@ -424,7 +405,7 @@ export default function Home() {
         </div>
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {PAIN_POINTS.map((item) => (
+          {painPoints.map((item) => (
             <article
               key={item.titulo}
               className="rounded-2xl border border-slate-800/90 bg-slate-900/50 p-6"
@@ -446,8 +427,8 @@ export default function Home() {
             Alineados a las exigencias regulatorias de {active.name}
           </h2>
           <p className="mt-3 text-sm text-slate-400">
-            Plantillas documentales, listas de chequeo y especialistas locales ajustados al marco
-            vigente en cada jurisdicción.
+            Plantillas documentales, listas de chequeo y asesoría ajustada al marco vigente en cada
+            jurisdicción.
           </p>
         </div>
 
@@ -533,9 +514,8 @@ export default function Home() {
           </div>
 
           <p className="mt-5 text-xs text-slate-400">
-            Valores referenciales para operaciones de riesgo bajo/medio en un centro de trabajo.
-            Visitas adicionales en terreno (ref. 2,5 UF en Chile) y faenas de alto riesgo se
-            cotizan según dotación y ubicación.
+            Valores referenciales para operaciones de riesgo bajo/medio en un centro de trabajo.{' '}
+            {active.visitaExtraNota}.
           </p>
 
           {/* Diagnóstico Express - Llave de entrada */}
@@ -545,18 +525,17 @@ export default function Home() {
                 Llave de entrada · Sin amarras
               </span>
               <h3 className="mt-1 text-lg font-bold text-white">
-                Diagnóstico Inicial de Brechas HSE — 3,5 UF + IVA
+                Diagnóstico Inicial de Brechas HSE — {active.diagnosticoPrecio}
               </h3>
-              <p className="mt-1 text-sm text-slate-200">
-                Revisión ejecutiva de cumplimiento legal con plan de acción priorizado.{' '}
-                <strong className="text-emerald-300">
-                  100% abonable al primer mes si contratas un plan dentro de 15 días.
-                </strong>
-              </p>
+              <p className="mt-1 text-sm text-slate-200">{active.diagnosticoTexto}</p>
             </div>
             <a
               href="#contacto"
-              onClick={() => handleSelectPlan('Diagnóstico Inicial de Brechas (3,5 UF abonable)')}
+              onClick={() =>
+                handleSelectPlan(
+                  `Diagnóstico Inicial de Brechas (${active.diagnosticoPrecio} abonable)`
+                )
+              }
               className="shrink-0 rounded-xl bg-emerald-500 px-5 py-3 text-center text-xs font-bold text-slate-950 transition hover:bg-emerald-400"
             >
               Agendar Diagnóstico
@@ -575,13 +554,14 @@ export default function Home() {
             Servicios Express para urgencias y fiscalizaciones
           </h2>
           <p className="mt-3 text-sm text-slate-400">
-            Si no necesitas un plan mensual todavía, resuelve tu requerimiento puntual con entrega
-            documentada y respaldo local en {active.name}.
+            {isPresencial
+              ? `Si no necesitas un plan mensual todavía, resuelve tu requerimiento puntual con entrega documentada y respaldo local en ${active.name}.`
+              : `Resuelve tu requerimiento puntual en ${active.name} con entregables editables y revisión 100% online.`}
           </p>
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {EXPRESS_SERVICES.map((srv) => (
+          {active.expressServices.map((srv) => (
             <article
               key={srv.id}
               className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-emerald-500/40"
@@ -618,16 +598,16 @@ export default function Home() {
               ¿Eres prevencionista o especialista SST en {active.name}?
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Intégrate a nuestra red de profesionales independientes para atender operaciones en tu
-              ciudad. Estandarizamos el alcance, la agenda y los reportes para que te centres en
-              terreno.
+              {isPresencial
+                ? 'Intégrate a nuestra red de profesionales independientes para atender operaciones en tu ciudad. Estandarizamos el alcance, la agenda y los reportes para que te centres en terreno.'
+                : 'Colabora con nuestra red regional en revisiones documentales, auditorías remotas y soporte SST online desde cualquier ciudad.'}
             </p>
           </div>
           <dl className="space-y-4 rounded-2xl border border-slate-800 bg-slate-950 p-6 text-sm text-slate-300">
             <div className="flex items-center justify-between gap-4 border-b border-slate-800 pb-3">
               <dt>Modalidad de pago</dt>
               <dd className="text-right font-semibold text-white">
-                Por visita / proyecto / iguala
+                {isPresencial ? 'Por visita / proyecto / iguala' : 'Por proyecto / consultoría'}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-4 border-b border-slate-800 pb-3">
@@ -661,7 +641,7 @@ export default function Home() {
         </div>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
-          {FAQ_ITEMS.map((item) => (
+          {faqItems.map((item) => (
             <article
               key={item.q}
               className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6"
@@ -836,3 +816,4 @@ export default function Home() {
     </main>
   );
 }
+
