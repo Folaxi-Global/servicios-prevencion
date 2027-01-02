@@ -85,28 +85,31 @@ export default function Home() {
     },
   ];
 
-  const faqItems = [
-    {
-      q: '¿Me atenderá siempre el mismo especialista?',
-      a: 'Sí. Asignamos un profesional titular fijo a tu cuenta y centralizamos toda tu carpeta en línea para asegurar continuidad.',
-    },
-    {
-      q: '¿Puedo contratar solo un documento o auditoría sin plan mensual?',
-      a: 'Por supuesto. Nuestros Servicios Express están pensados para urgencias puntuales, actualizaciones o preparación ante fiscalizaciones sin amarrarte a una iguala.',
-    },
-    {
-      q: isPresencial
-        ? '¿Cómo se calculan los recargos por riesgo, urgencia o visitas extra?'
-        : '¿El servicio incluye visitas presenciales o firma local?',
-      a: isPresencial
-        ? `Los valores mostrados son referenciales para riesgo bajo/medio en un centro de trabajo. ${active.visitaExtraNota}, urgencias o faenas de alto riesgo se cotizan antes de iniciar.`
-        : `En ${active.name} operamos en modalidad 100% online: asesoría, matrices, protocolos y sesiones por videollamada. No incluye visitas presenciales ni firma colegiada/matriculada local.`,
-    },
-    {
-      q: '¿En cuánto tiempo responden si tengo una urgencia o fiscalización?',
-      a: 'Nuestro compromiso comercial para solicitudes prioritarias es responder en menos de 2 horas hábiles vía WhatsApp o correo corporativo.',
-    },
-  ];
+ const faqItems = [
+  {
+    q: '¿Me atenderá siempre el mismo especialista?',
+    a: isPresencial
+      ? 'Priorizamos la continuidad técnica en tu zona —sujeta a disponibilidad— y centralizamos todo el historial, informes y evidencias bajo el estándar de Vertens Global.'
+      : 'Todo el seguimiento documental, las revisiones y el historial quedan centralizados bajo supervisión y un mismo estándar de calidad de Vertens Global.',
+  },
+  {
+    q: '¿Puedo contratar solo un documento o auditoría sin plan mensual?',
+    a: 'Por supuesto. Nuestros Servicios Express están pensados para urgencias puntuales, actualizaciones o preparación ante fiscalizaciones sin amarrarte a una iguala.',
+  },
+  {
+    q: isPresencial
+      ? '¿Cómo se calculan los recargos por riesgo, urgencia o visitas extra?'
+      : '¿El servicio incluye visitas presenciales o firma local?',
+    a: isPresencial
+      ? `Los valores mostrados son referenciales para riesgo bajo/medio en un centro de trabajo. ${active.visitaExtraNota}, urgencias o faenas de alto riesgo se cotizan antes de iniciar.`
+      : `En ${active.name} operamos en modalidad 100% online: asesoría, matrices, protocolos y sesiones por videollamada. No incluye visitas presenciales ni firma colegiada/matriculada local.`,
+  },
+  {
+    q: '¿En cuánto tiempo responden si tengo una urgencia o fiscalización?',
+    a: 'Nuestro compromiso comercial para solicitudes prioritarias es responder en menos de 2 horas hábiles vía WhatsApp o correo corporativo.',
+  },
+];
+
 
   const handleCountryChange = (code: CountryCode) => {
     setCountryCode(code);
