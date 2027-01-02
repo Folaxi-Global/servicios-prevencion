@@ -49,15 +49,15 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
     name: 'Chile',
     flag: '🇨🇱',
     modalidad: 'presencial_y_remoto',
-    monedaNota: 'Valores referenciales en UF · Terreno y remoto · Sujetos a tributación vigente (SII)',
+    monedaNota: 'Valores referenciales en UF · Cobertura nacional y remota · Sujetos a tributación vigente (SII)',
     diagnosticoPrecio: '3,5 UF + IVA',
     diagnosticoTexto:
-      'Revisión ejecutiva de brechas DS 44 y Ley Karin con plan de acción priorizado. 100% abonable al primer mes si contratas un plan dentro de 15 días.',
+      'Diagnóstico ejecutivo de brechas DS 44 y Ley Karin con hoja de ruta priorizada. 100% abonable al primer mes al contratar un plan dentro de 15 días.',
     visitaExtraNota: 'Visitas adicionales en terreno (ref. 2,5 UF en Chile)',
     heroBadge: 'Chile · Cumplimiento DS 44 & Ley Karin',
-    heroTitle: 'Prevención de riesgos en terreno y consultoría HSE para empresas en Chile.',
+    heroTitle: 'Consultoría HSE y prevención de riesgos con respaldo continuo para empresas en Chile.',
     heroSubtitle:
-      'Asesoría HSE corporativa con especialistas acreditados ante la SEREMI de Salud. Integramos gestión normativa en UF, control documental y respaldo técnico continuo para tu operación.',
+      'Asesoría HSE corporativa con especialistas acreditados ante la SEREMI de Salud. Integramos gestión normativa en UF, control documental y trazabilidad auditable para tu operación.',
     regulador: 'SEREMI de Salud · Dirección del Trabajo · SUSESO',
     normasClave: [
       {
@@ -68,31 +68,31 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
       },
       {
         codigo: 'Ley 21.643',
-        titulo: 'Ley Karin (Acoso y Violencia)',
+        titulo: 'Ley Karin (Prevención y Acoso)',
         descripcion:
-          'Protocolos de prevención, canales de denuncia, capacitación y seguimiento documental.',
+          'Protocolos vigentes, canales de denuncia, capacitación y respaldo documental auditable.',
       },
       {
         codigo: 'Ley 16.744',
         titulo: 'Accidentes y Enfermedades Profesionales',
         descripcion:
-          'Coordinación con mutualidades (ACHS, Mutual, IST), investigaciones y estadística.',
+          'Gestión técnica con mutualidades (ACHS, Mutual, IST), investigación de incidentes y KPIs.',
       },
     ],
     registroProfesional:
-      'Prevencionistas con Registro SEREMI vigente (boleta de honorarios / factura)',
+      'Especialistas con Registro SEREMI vigente · Emisión de boleta de honorarios o factura según alcance',
     tributacionNota:
-      'Facturación SpA en Chile con respaldo documental y trazabilidad para fiscalizaciones.',
+      'Respaldo corporativo SpA en Chile con carpeta digital centralizada y trazabilidad ante fiscalizaciones.',
     ciudadPlaceholder: 'Ej: Concepción, Santiago, Antofagasta...',
     planes: [
       {
         nombre: 'Pyme Base',
         precio: '4,5 UF / mes',
-        subtitulo: 'Hasta 15 trabajadores · Remoto + 1 visita trimestral',
+        subtitulo: 'Hasta 15 trabajadores · Soporte remoto + 1 visita trimestral',
         incluye: [
-          'Carpeta digital y checklist DS 44 y Ley Karin',
-          'Soporte remoto continuo por correo y WhatsApp',
-          'Visitas presenciales extra desde 2,5 UF',
+          'Carpeta digital y control DS 44 y Ley Karin',
+          'Acompañamiento técnico continuo por correo y WhatsApp',
+          'Visitas presenciales adicionales desde 2,5 UF',
         ],
       },
       {
@@ -101,19 +101,19 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         subtitulo: '16 a 49 trabajadores · 1 visita mensual',
         destacado: true,
         incluye: [
-          'Matrices IPER y protocolos MINSAL al día',
-          'Acompañamiento ante fiscalización DT / SEREMI',
-          'Inducciones y charlas de seguridad en terreno',
+          'Matrices IPER y protocolos MINSAL actualizados',
+          'Respaldo técnico ante fiscalización DT / SEREMI',
+          'Inducciones y capacitaciones en centro de trabajo',
         ],
       },
       {
         nombre: 'Corporativo / Multi-sede',
         precio: 'Desde 18 UF / mes',
-        subtitulo: 'Cobertura regional o multi-faena',
+        subtitulo: 'Cobertura nacional o multi-faena',
         incluye: [
-          'Coordinación de red de prevencionistas a nivel nacional',
-          'Reportes ejecutivos de siniestralidad y KPIs HSE',
-          'Auditorías internas bajo estándar ISO 45001',
+          'Cobertura nacional con especialistas acreditados bajo estándar único',
+          'Reportes ejecutivos de siniestralidad, brechas y KPIs HSE',
+          'Auditorías internas alineadas con ISO 45001',
         ],
       },
     ],
@@ -125,7 +125,7 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precioNota: 'Pago único · Referencial Chile',
         titulo: 'Auditoría Pre-Fiscalización',
         descripcion:
-          'Revisión rápida de brechas documentales y terreno antes de una inspección o citación laboral.',
+          'Levantamiento ejecutivo de brechas documentales y operativas previo a inspecciones o requerimientos.',
         cta: 'Cotizar auditoría',
       },
       {
@@ -135,7 +135,7 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precioNota: 'Pago único · Referencial Chile',
         titulo: 'Pack Protocolos Obligatorios',
         descripcion:
-          'Implementación o actualización de protocolos de acoso, violencia laboral y riesgos psicosociales.',
+          'Implementación y actualización de protocolos de prevención, acoso laboral y riesgos psicosociales.',
         cta: 'Cotizar pack',
       },
       {
@@ -145,11 +145,13 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precioNota: 'Pago único · Referencial Chile',
         titulo: 'Matriz IPER y Reglamento',
         descripcion:
-          'Elaboración desde cero o actualización normativa lista para firma, difusión y respaldo digital.',
+          'Elaboración o actualización normativa lista para difusión, firma y archivo auditable.',
         cta: 'Cotizar documentos',
       },
     ],
   },
+};
+
   PE: {
     code: 'PE',
     name: 'Perú',
