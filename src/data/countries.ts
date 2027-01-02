@@ -57,7 +57,7 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
     heroBadge: 'Chile · Cumplimiento DS 44 & Ley Karin',
     heroTitle: 'Prevención de riesgos en terreno y consultoría HSE para empresas en Chile.',
     heroSubtitle:
-      'Coordinamos profesionales con registro SEREMI de Salud en todo el país. Gestión mensual en UF, matrices IPER, auditorías y cumplimiento normativo sin fricción operativa.',
+      'Asesoría HSE corporativa con especialistas acreditados ante la SEREMI de Salud. Integramos gestión normativa en UF, control documental y respaldo técnico continuo para tu operación.',
     regulador: 'SEREMI de Salud · Dirección del Trabajo · SUSESO',
     normasClave: [
       {
