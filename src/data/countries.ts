@@ -49,13 +49,15 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
     name: 'Chile',
     flag: '🇨🇱',
     modalidad: 'presencial_y_remoto',
-    monedaNota: 'Valores referenciales en UF · Cobertura nacional y remota · Sujetos a tributación vigente (SII)',
+    monedaNota:
+      'Valores referenciales en UF · Cobertura nacional y remota · Sujetos a tributación vigente (SII)',
     diagnosticoPrecio: '3,5 UF + IVA',
     diagnosticoTexto:
       'Diagnóstico ejecutivo de brechas DS 44 y Ley Karin con hoja de ruta priorizada. 100% abonable al primer mes al contratar un plan dentro de 15 días.',
     visitaExtraNota: 'Visitas adicionales en terreno (ref. 2,5 UF en Chile)',
     heroBadge: 'Chile · Cumplimiento DS 44 & Ley Karin',
-    heroTitle: 'Consultoría HSE y prevención de riesgos con respaldo continuo para empresas en Chile.',
+    heroTitle:
+      'Consultoría HSE y prevención de riesgos con respaldo continuo para empresas en Chile.',
     heroSubtitle:
       'Asesoría HSE corporativa con especialistas acreditados ante la SEREMI de Salud. Integramos gestión normativa en UF, control documental y trazabilidad auditable para tu operación.',
     regulador: 'SEREMI de Salud · Dirección del Trabajo · SUSESO',
@@ -150,8 +152,6 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
       },
     ],
   },
-};
-
   PE: {
     code: 'PE',
     name: 'Perú',
@@ -160,12 +160,14 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
     monedaNota: 'Modalidad 100% online · Valores referenciales en USD',
     diagnosticoPrecio: 'USD 120',
     diagnosticoTexto:
-      'Revisión remota de brechas Ley 29783 y SUNAFIL con plan de acción. 100% abonable al primer mes si contratas dentro de 15 días.',
-    visitaExtraNota: 'Modalidad 100% online (no incluye visitas presenciales ni firma colegiada local)',
+      'Diagnóstico remoto de brechas Ley 29783 y SUNAFIL con hoja de ruta priorizada. 100% abonable al primer mes si contratas dentro de 15 días.',
+    visitaExtraNota:
+      'Modalidad 100% online (no incluye visitas presenciales ni firma colegiada local)',
     heroBadge: 'Perú · 100% Online · Ley N.º 29783 & SUNAFIL',
-    heroTitle: 'Gestión SST online y cumplimiento documental para empresas en Perú.',
+    heroTitle:
+      'Consultoría SST online y control documental para empresas en Perú.',
     heroSubtitle:
-      'Estructuramos y auditamos a distancia tu Sistema de Gestión SST alineado a SUNAFIL: matrices IPERC, formatos, protocolos y sesiones por videollamada.',
+      'Estructuramos y auditamos a distancia tu Sistema de Gestión SST alineado a SUNAFIL: matrices IPERC, formatos, protocolos y sesiones ejecutivas por videollamada.',
     regulador: 'SUNAFIL · Ministerio de Trabajo (MTPE)',
     normasClave: [
       {
@@ -177,7 +179,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
       {
         codigo: 'DS 005-2012-TR',
         titulo: 'Reglamento de la Ley SST',
-        descripcion: 'Revisión remota de matriz IPERC, mapa de riesgos y estructura RISST.',
+        descripcion:
+          'Revisión remota de matriz IPERC, mapa de riesgos y estructura RISST.',
       },
       {
         codigo: 'RM 050-2013-TR',
@@ -187,9 +190,9 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
       },
     ],
     registroProfesional:
-      'Asesoría técnica remota · Coordinación con tu equipo local o firma digital',
+      'Consultoría técnica remota · Integración con equipo local o firma digital',
     tributacionNota:
-      'Servicio 100% online en USD; no incluye visitas en obra ni firma colegiada local.',
+      'Prestación 100% online en USD; no incluye visitas en obra ni firma colegiada local.',
     ciudadPlaceholder: 'Ej: Lima, Arequipa, Trujillo...',
     planes: [
       {
@@ -198,8 +201,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         subtitulo: '100% remoto · Hasta 20 trabajadores',
         incluye: [
           'Diagnóstico documental Ley 29783 por videollamada',
-          'Plantillas y revisión de matriz IPERC',
-          'Soporte por correo y WhatsApp',
+          'Plantillas y revisión técnica de matriz IPERC',
+          'Soporte continuo por correo y WhatsApp',
         ],
       },
       {
@@ -231,7 +234,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 220',
         precioNota: 'Pago único · Remoto',
         titulo: 'Auditoría Documental Pre-SUNAFIL',
-        descripcion: 'Revisión remota de registros y brechas críticas antes de fiscalización.',
+        descripcion:
+          'Revisión remota de registros y brechas críticas antes de fiscalización.',
         cta: 'Cotizar auditoría',
       },
       {
@@ -240,7 +244,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 240',
         precioNota: 'Pago único · Remoto',
         titulo: 'Pack Protocolos y Guías SST',
-        descripcion: 'Documentos base, actas modelo y pautas de difusión digital.',
+        descripcion:
+          'Documentos base, actas modelo y pautas de difusión digital.',
         cta: 'Cotizar pack',
       },
       {
@@ -249,7 +254,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 390',
         precioNota: 'Pago único · Remoto',
         titulo: 'Matriz IPERC y Borrador RISST',
-        descripcion: 'Estructura técnica editable lista para validación interna.',
+        descripcion:
+          'Estructura técnica editable lista para validación interna.',
         cta: 'Cotizar documentos',
       },
     ],
@@ -263,31 +269,36 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
     diagnosticoPrecio: 'USD 115',
     diagnosticoTexto:
       'Evaluación remota de estándares mínimos Res. 0312 y plan de cierre. 100% abonable al primer mes si contratas dentro de 15 días.',
-    visitaExtraNota: 'Modalidad 100% online (no incluye visitas en sitio ni licencia SST local)',
+    visitaExtraNota:
+      'Modalidad 100% online (no incluye visitas en sitio ni licencia SST local)',
     heroBadge: 'Colombia · 100% Online · SG-SST Decreto 1072 & Res. 0312',
-    heroTitle: 'Consultoría SG-SST online y soporte documental para empresas en Colombia.',
+    heroTitle:
+      'Consultoría SG-SST online y soporte documental para empresas en Colombia.',
     heroSubtitle:
-      'Acompañamos a distancia el diseño, revisión y orden documental de estándares mínimos SG-SST con sesiones online y entregas digitales.',
+      'Respaldamos a distancia el diseño, revisión y orden documental de estándares mínimos SG-SST con sesiones online y entregas digitales auditables.',
     regulador: 'Ministerio del Trabajo · ARL',
     normasClave: [
       {
         codigo: 'Decreto 1072',
         titulo: 'Decreto Único Reglamentario del Sector Trabajo',
-        descripcion: 'Estructura remota del ciclo PHVA y gestión documental del SG-SST.',
+        descripcion:
+          'Estructura remota del ciclo PHVA y gestión documental del SG-SST.',
       },
       {
         codigo: 'Res. 0312',
         titulo: 'Estándares Mínimos del SG-SST',
-        descripcion: 'Autoevaluación guiada, plan de mejoramiento y matriz de evidencias.',
+        descripcion:
+          'Autoevaluación guiada, plan de mejoramiento y matriz de evidencias.',
       },
       {
         codigo: 'GTC 45',
         titulo: 'Identificación de Peligros y Riesgos',
-        descripcion: 'Revisión y estructuración digital de matriz GTC 45 y planes base.',
+        descripcion:
+          'Revisión y estructuración digital de matriz GTC 45 y planes base.',
       },
     ],
     registroProfesional:
-      'Asesoría remota · Licencias presenciales/ARL gestionadas por tu equipo',
+      'Consultoría remota · Licencias presenciales y ARL gestionadas por tu equipo',
     tributacionNota:
       'Prestación 100% online en USD; no incluye visitas en sitio ni firma de licencia local.',
     ciudadPlaceholder: 'Ej: Bogotá, Medellín, Cali, Barranquilla...',
@@ -299,7 +310,7 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         incluye: [
           'Revisión remota de estándares mínimos Res. 0312',
           'Base documental GTC 45 y plan de trabajo',
-          'Soporte por correo y WhatsApp',
+          'Soporte continuo por correo y WhatsApp',
         ],
       },
       {
@@ -331,7 +342,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 210',
         precioNota: 'Pago único · Remoto',
         titulo: 'Auditoría Remota Estándares Mínimos',
-        descripcion: 'Diagnóstico documental y priorización de brechas SG-SST.',
+        descripcion:
+          'Diagnóstico documental y priorización de brechas SG-SST.',
         cta: 'Cotizar auditoría',
       },
       {
@@ -340,7 +352,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 230',
         precioNota: 'Pago único · Remoto',
         titulo: 'Pack Documental Convivencia y Riesgos',
-        descripcion: 'Formatos, políticas y guías de implementación a distancia.',
+        descripcion:
+          'Formatos, políticas y guías de implementación a distancia.',
         cta: 'Cotizar pack',
       },
       {
@@ -349,7 +362,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 370',
         precioNota: 'Pago único · Remoto',
         titulo: 'Matriz GTC 45 y Plan Base',
-        descripcion: 'Levantamiento estructurado en formato digital listo para uso.',
+        descripcion:
+          'Levantamiento estructurado en formato digital listo para uso.',
         cta: 'Cotizar documentos',
       },
     ],
@@ -363,33 +377,38 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
     diagnosticoPrecio: 'USD 140',
     diagnosticoTexto:
       'Diagnóstico remoto NOM-030 / NOM-035 y hoja de ruta. 100% abonable al primer mes si contratas dentro de 15 días.',
-    visitaExtraNota: 'Modalidad 100% online (no incluye visitas en planta ni dictámenes presenciales)',
+    visitaExtraNota:
+      'Modalidad 100% online (no incluye visitas en planta ni dictámenes presenciales)',
     heroBadge: 'México · 100% Online · STPS & NOM-030 / NOM-035',
-    heroTitle: 'Consultoría EHS online y soporte normativo para empresas en México.',
+    heroTitle:
+      'Consultoría EHS online y respaldo normativo para empresas en México.',
     heroSubtitle:
-      'Estructuramos a distancia tus programas preventivos, políticas y matrices alineadas a NOM-030 y NOM-035 con sesiones por videollamada.',
+      'Estructuramos a distancia tus programas preventivos, políticas y matrices alineadas a NOM-030 y NOM-035 con sesiones ejecutivas por videollamada.',
     regulador: 'STPS · Secretaría del Trabajo y Previsión Social',
     normasClave: [
       {
         codigo: 'NOM-030-STPS',
         titulo: 'Servicios Preventivos de Seguridad y Salud',
-        descripcion: 'Diagnóstico remoto y estructura de programa anual preventivo.',
+        descripcion:
+          'Diagnóstico remoto y estructura de programa anual preventivo.',
       },
       {
         codigo: 'NOM-035-STPS',
         titulo: 'Factores de Riesgo Psicosocial',
-        descripcion: 'Política, guías de evaluación inicial y plan de acciones a distancia.',
+        descripcion:
+          'Política, guías de evaluación inicial y plan de acciones a distancia.',
       },
       {
         codigo: 'NOM-019-STPS',
         titulo: 'Comisiones de Seguridad e Higiene',
-        descripcion: 'Estandarización documental de actas y recorridos para tu equipo.',
+        descripcion:
+          'Estandarización documental de actas y recorridos para tu equipo.',
       },
     ],
     registroProfesional:
-      'Asesoría remota · Recorridos en planta ejecutados por tu equipo local',
+      'Consultoría remota · Recorridos en planta ejecutados por tu equipo local',
     tributacionNota:
-      'Servicio 100% online en USD; no incluye visitas en planta ni dictámenes presenciales.',
+      'Prestación 100% online en USD; no incluye visitas en planta ni dictámenes presenciales.',
     ciudadPlaceholder: 'Ej: CDMX, Monterrey, Guadalajara, Querétaro...',
     planes: [
       {
@@ -399,7 +418,7 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         incluye: [
           'Diagnóstico y programa base NOM-030 online',
           'Seguimiento documental NOM-035',
-          'Soporte por correo y WhatsApp',
+          'Soporte continuo por correo y WhatsApp',
         ],
       },
       {
@@ -431,7 +450,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 260',
         precioNota: 'Pago único · Remoto',
         titulo: 'Auditoría Documental Pre-STPS',
-        descripcion: 'Revisión remota de carpetas, actas y brechas antes de inspección.',
+        descripcion:
+          'Revisión remota de carpetas, actas y brechas antes de inspección.',
         cta: 'Cotizar auditoría',
       },
       {
@@ -440,7 +460,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 290',
         precioNota: 'Pago único · Remoto',
         titulo: 'Pack Documental NOM-035',
-        descripcion: 'Política, cuestionarios base y plan preventivo digital.',
+        descripcion:
+          'Política, cuestionarios base y plan preventivo digital.',
         cta: 'Cotizar pack',
       },
       {
@@ -449,7 +470,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 460',
         precioNota: 'Pago único · Remoto',
         titulo: 'Programa Preventivo y Actas Base',
-        descripcion: 'Estructura técnica editable para operación continua.',
+        descripcion:
+          'Estructura técnica editable para operación continua.',
         cta: 'Cotizar documentos',
       },
     ],
@@ -463,31 +485,36 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
     diagnosticoPrecio: 'USD 110',
     diagnosticoTexto:
       'Relevamiento documental remoto SRT / ART y prioridades de cierre. 100% abonable al primer mes si contratas dentro de 15 días.',
-    visitaExtraNota: 'Modalidad 100% online (no incluye visitas presenciales ni firma matriculada)',
+    visitaExtraNota:
+      'Modalidad 100% online (no incluye visitas presenciales ni firma matriculada)',
     heroBadge: 'Argentina · 100% Online · Ley 19.587 · SRT & ART',
-    heroTitle: 'Asesoría online en Higiene y Seguridad para empresas en Argentina.',
+    heroTitle:
+      'Consultoría online en Higiene y Seguridad para empresas en Argentina.',
     heroSubtitle:
-      'Coordinamos revisiones documentales, matrices y capacitaciones a distancia alineadas a la normativa SRT y soporte para tu gestión ART.',
+      'Estructuramos revisiones documentales, matrices y capacitaciones a distancia alineadas a la normativa SRT y soporte técnico para tu gestión ART.',
     regulador: 'SRT · Superintendencia de Riesgos del Trabajo',
     normasClave: [
       {
         codigo: 'Ley 19.587',
         titulo: 'Higiene y Seguridad en el Trabajo',
-        descripcion: 'Revisión documental y estructura de programas preventivos a distancia.',
+        descripcion:
+          'Revisión documental y estructura de programas preventivos a distancia.',
       },
       {
         codigo: 'Res. 905/15',
         titulo: 'Funciones de los Servicios de HyS',
-        descripcion: 'Planificación remota, checklists y seguimiento de acciones.',
+        descripcion:
+          'Planificación remota, checklists y seguimiento de acciones.',
       },
       {
         codigo: 'Ley 24.557',
         titulo: 'Riesgos del Trabajo (ART)',
-        descripcion: 'Organización documental de desvíos y guías de capacitación online.',
+        descripcion:
+          'Organización documental de desvíos y guías de capacitación online.',
       },
     ],
     registroProfesional:
-      'Asesoría remota · Matrícula y visitas en planta gestionadas por tu equipo',
+      'Consultoría remota · Matrícula y visitas en planta gestionadas por tu equipo',
     tributacionNota:
       'Prestación 100% online en USD; no incluye visitas presenciales ni firma matriculada.',
     ciudadPlaceholder: 'Ej: Buenos Aires, Córdoba, Rosario, Mendoza...',
@@ -499,7 +526,7 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         incluye: [
           'Relevamiento documental inicial por videollamada',
           'Plantillas y guías de orden preventivo',
-          'Soporte por correo y WhatsApp',
+          'Soporte continuo por correo y WhatsApp',
         ],
       },
       {
@@ -531,7 +558,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 200',
         precioNota: 'Pago único · Remoto',
         titulo: 'Auditoría Documental Pre-SRT / ART',
-        descripcion: 'Revisión remota de legajos y desvíos antes de inspección.',
+        descripcion:
+          'Revisión remota de legajos y desvíos antes de inspección.',
         cta: 'Cotizar auditoría',
       },
       {
@@ -540,7 +568,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 220',
         precioNota: 'Pago único · Remoto',
         titulo: 'Pack Preventivo y Capacitación Online',
-        descripcion: 'Material base, checklists y plan de difusión digital.',
+        descripcion:
+          'Material base, checklists y plan de difusión digital.',
         cta: 'Cotizar pack',
       },
       {
@@ -549,7 +578,8 @@ export const COUNTRIES: Record<CountryCode, CountryConfig> = {
         precio: 'Desde USD 350',
         precioNota: 'Pago único · Remoto',
         titulo: 'Matriz y Plan Anual Digital',
-        descripcion: 'Estructura técnica editable para control continuo.',
+        descripcion:
+          'Estructura técnica editable para control continuo.',
         cta: 'Cotizar documentos',
       },
     ],
