@@ -19,12 +19,80 @@ interface RegistroConfirmado {
   hora: string;
 }
 
+interface Punto {
+  x: number;
+  y: number;
+}
+
+function normalizarDocumento(valor: string): string {
+  return valor.replace(/\s+/g, '').toUpperCase();
+}
+
+function validarRutChileno(rutRaw: string): boolean {
+  const limpio = rutRaw.replace(/[^0-9kK]/g, '').toUpperCase();
+  if (limpio.length < 7 || limpio.length > 9) return false;
+
+  const cuerpo = limpio.slice(0, -1);
+  const dv = limpio.slice(-1);
+
+  let suma = 0;
+  let multiplicador = 2;
+
+  for (let i = cuerpo.length - 1; i >= 0; i--) {
+    suma += Number(cuerpo[i]) * multiplicador;
+    multiplicador = multiplicador === 7 ? 2 : multiplicador + 1;
+  }
+
+  const resto = 11 - (suma % 11);
+  const dvEsperado = resto === 11 ? '0' : resto === 10 ? 'K' : String(resto);
+
+  return dv === dvEsperado;
+}
+
+function formatearRutChileno(rutRaw: string): string {
+  const limpio = rutRaw.replace(/[^0-9kK]/g, '').toUpperCase();
+  if (limpio.length < 2) return rutRaw.trim().toUpperCase();
+  const cuerpo = limpio.slice(0, -1);
+  const dv = limpio.slice(-1);
+  const conPuntos = cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return `${conPuntos}-${dv}`;
+}
+
+function validarDocumentoId(docRaw: string): { valido: boolean; formateado: string; error?: string } {
+  const limpio = normalizarDocumento(docRaw);
+  const soloRut = limpio.replace(/[^0-9K]/g, '');
+
+  // Si parece RUT chileno (7-8 dígitos + DV, con guion o puntos)
+  const pareceRut = /^(\d{1,2}\.?\d{3}\.?\d{3}-?[0-9K]|\d{7,8}[0-9K])$/.test(limpio);
+  if (pareceRut) {
+    if (!validarRutChileno(soloRut)) {
+      return {
+        valido: false,
+        formateado: limpio,
+        error: 'El RUT ingresado no es válido (revisa el dígito verificador).',
+      };
+    }
+    return { valido: true, formateado: formatearRutChileno(soloRut) };
+  }
+
+  if (limpio.length < 5) {
+    return {
+      valido: false,
+      formateado: limpio,
+      error: 'Ingresa un RUT o documento de identidad válido.',
+    };
+  }
+
+  return { valido: true, formateado: limpio };
+}
+
 export default function AsistenciaCharlaPage() {
   const params = useParams<{ codigo: string }>();
   const codigoCharla = decodeURIComponent(params?.codigo ?? 'general').trim();
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const dibujandoRef = useRef(false);
+  const puntosRef = useRef<Punto[]>([]);
   const trazosCountRef = useRef(0);
 
   const [empresa, setEmpresa] = useState('');
@@ -67,7 +135,7 @@ export default function AsistenciaCharlaPage() {
     ctx.restore();
 
     ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2.6;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
   }, []);
@@ -77,6 +145,7 @@ export default function AsistenciaCharlaPage() {
     if (!canvas) return;
 
     pintarFondoCanvas(canvas);
+    puntosRef.current = [];
     trazosCountRef.current = 0;
     setTieneFirma(false);
 
@@ -99,7 +168,7 @@ export default function AsistenciaCharlaPage() {
     return () => window.removeEventListener('resize', onResize);
   }, [pintarFondoCanvas]);
 
-  const obtenerCoordenadas = (e: React.PointerEvent<HTMLCanvasElement>) => {
+  const obtenerCoordenadas = (e: React.PointerEvent<HTMLCanvasElement>): Punto => {
     const canvas = canvasRef.current!;
     const rect = canvas.getBoundingClientRect();
     return {
@@ -115,9 +184,8 @@ export default function AsistenciaCharlaPage() {
     if (!canvas || !ctx) return;
 
     canvas.setPointerCapture(e.pointerId);
-    const { x, y } = obtenerCoordenadas(e);
-    ctx.beginPath();
-    ctx.moveTo(x, y);
+    const punto = obtenerCoordenadas(e);
+    puntosRef.current = [punto];
     dibujandoRef.current = true;
     setEstado('idle');
   };
@@ -128,11 +196,29 @@ export default function AsistenciaCharlaPage() {
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
 
-    const { x, y } = obtenerCoordenadas(e);
-    ctx.lineTo(x, y);
-    ctx.stroke();
+    const punto = obtenerCoordenadas(e);
+    const pts = puntosRef.current;
+    pts.push(punto);
     trazosCountRef.current += 1;
-    if (!tieneFirma && trazosCountRef.current >= 4) {
+
+    if (pts.length === 2) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      ctx.lineTo(pts[1].x, pts[1].y);
+      ctx.stroke();
+    } else if (pts.length >= 3) {
+      const prev = pts[pts.length - 2];
+      const curr = pts[pts.length - 1];
+      const midPrev = { x: (pts[pts.length - 3].x + prev.x) / 2, y: (pts[pts.length - 3].y + prev.y) / 2 };
+      const midCurr = { x: (prev.x + curr.x) / 2, y: (prev.y + curr.y) / 2 };
+
+      ctx.beginPath();
+      ctx.moveTo(midPrev.x, midPrev.y);
+      ctx.quadraticCurveTo(prev.x, prev.y, midCurr.x, midCurr.y);
+      ctx.stroke();
+    }
+
+    if (!tieneFirma && trazosCountRef.current >= 5) {
       setTieneFirma(true);
     }
   };
@@ -140,6 +226,7 @@ export default function AsistenciaCharlaPage() {
   const terminarTrazo = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!dibujandoRef.current) return;
     dibujandoRef.current = false;
+    puntosRef.current = [];
     const canvas = canvasRef.current;
     if (canvas?.hasPointerCapture(e.pointerId)) {
       canvas.releasePointerCapture(e.pointerId);
@@ -150,6 +237,7 @@ export default function AsistenciaCharlaPage() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     pintarFondoCanvas(canvas);
+    puntosRef.current = [];
     trazosCountRef.current = 0;
     setTieneFirma(false);
   };
@@ -171,38 +259,44 @@ export default function AsistenciaCharlaPage() {
       return;
     }
 
+    const docValidacion = validarDocumentoId(documentoId);
+    if (!docValidacion.valido) {
+      setEstado('error');
+      setMensajeError(docValidacion.error ?? 'Documento inválido.');
+      return;
+    }
+
     if (!aceptaDeclaracion) {
       setEstado('error');
       setMensajeError('Debes confirmar la declaración de participación antes de firmar.');
       return;
     }
 
-    if (!tieneFirma || trazosCountRef.current < 4 || !canvasRef.current) {
+    if (!tieneFirma || trazosCountRef.current < 5 || !canvasRef.current) {
       setEstado('error');
       setMensajeError('Dibuja una firma válida dentro del recuadro antes de enviar.');
       return;
     }
 
     setEnviando(true);
+    const registroId = crypto.randomUUID();
     const firmaBase64 = canvasRef.current.toDataURL('image/png');
     const ahoraIso = new Date().toISOString();
 
-    const { data, error } = await supabase
-      .from('asistencia_charlas')
-      .insert({
-        codigo_charla: codigoCharla,
-        empresa: empresa.trim(),
-        tema_charla: temaCharla.trim() || null,
-        nombre_trabajador: nombreTrabajador.trim(),
-        documento_id: documentoId.trim().toUpperCase(),
-        cargo: cargo.trim() || null,
-        correo: correo.trim().toLowerCase() || null,
-        firma_base64: firmaBase64,
-        user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
-        registrado_en_cliente: ahoraIso,
-      })
-      .select('id, created_at')
-      .single();
+    // Importante: sin .select().single() para evitar choque con RLS de SELECT en anon
+    const { error } = await supabase.from('asistencia_charlas').insert({
+      id: registroId,
+      codigo_charla: codigoCharla,
+      empresa: empresa.trim(),
+      tema_charla: temaCharla.trim() || null,
+      nombre_trabajador: nombreTrabajador.trim(),
+      documento_id: docValidacion.formateado,
+      cargo: cargo.trim() || null,
+      correo: correo.trim().toLowerCase() || null,
+      firma_base64: firmaBase64,
+      user_agent: typeof navigator !== 'undefined' ? navigator.userAgent : null,
+      registrado_en_cliente: ahoraIso,
+    });
 
     setEnviando(false);
 
@@ -213,9 +307,9 @@ export default function AsistenciaCharlaPage() {
     }
 
     setUltimoRegistro({
-      id: data?.id ?? 'ok',
+      id: registroId,
       nombre: nombreTrabajador.trim(),
-      documento: documentoId.trim().toUpperCase(),
+      documento: docValidacion.formateado,
       hora: new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }),
     });
     setEstado('ok');
